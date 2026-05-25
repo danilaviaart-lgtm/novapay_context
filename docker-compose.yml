@@ -1,0 +1,18 @@
+services:
+  dashboard:
+    build: .
+    ports:
+      - "5173:80"
+    environment:
+      # Apunta al proxy de Nginx para centralizar el tráfico y evitar problemas de CORS
+      - VITE_API_URL=http://localhost:5173/api
+    volumes:
+      # Vincula tu nginx.conf local con el del contenedor
+      - ./nginx.conf:/etc/nginx/nginx.conf
+    networks:
+      - novapay
+
+networks:
+  novapay:
+    external: true
+    name: red_novapay
